@@ -156,12 +156,12 @@ def generate_campaign_metrics():
 async def generate_ai_insights(kpis: KPIMetrics, segments: List[CustomerSegment], campaigns: List[CampaignMetrics]):
     """Generate AI-powered insights using Gemini"""
     try:
-        # Initialize Gemini chat
+        # Initialize Gemini chat with faster model
         chat = LlmChat(
             api_key=EMERGENT_LLM_KEY,
             session_id="marketing-insights",
-            system_message="You are an expert marketing analyst AI. Analyze the provided data and generate 2-3 concise, actionable insights for marketing managers. Focus on specific metrics and provide clear recommendations."
-        ).with_model("gemini", "gemini-2.5-pro")
+            system_message="You are a marketing analyst AI. Provide 2-3 brief actionable insights."
+        ).with_model("gemini", "gemini-2.0-flash")
         
         # Prepare data for analysis
         data_summary = f"""
