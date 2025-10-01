@@ -192,10 +192,28 @@ async def generate_ai_insights(kpis: KPIMetrics, segments: List[CustomerSegment]
         )
         
         # Add timeout for AI generation to prevent hanging
-        response = await asyncio.wait_for(
-            chat.send_message(user_message),
-            timeout=15.0  # 15 second timeout for AI generation
-        )
+        try:
+            response = await asyncio.wait_for(
+                chat.send_message(user_message),
+                timeout=10.0  # 10 second timeout for AI generation
+            )
+        except asyncio.TimeoutError:
+            logger.warning("AI generation timed out, using fallback insights")
+            # Return fallback insights immediately
+            return [
+                AIInsight(
+                    insight_title="Churn Alert",
+                    insight_content=f"Customer churn rate is at {kpis.churn_rate}%. Consider implementing retention campaigns for at-risk segments.",
+                    priority="high",
+                    category="churn"
+                ),
+                AIInsight(
+                    insight_title="Revenue Opportunity",
+                    insight_content=f"Current revenue of ${kpis.total_revenue:,.2f} shows potential for growth. Focus on high-value customer segments.",
+                    priority="medium",
+                    category="revenue"
+                )
+            ]
         
         # Parse response into insights
         insights_text = response.strip()
