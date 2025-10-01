@@ -184,7 +184,11 @@ async def generate_ai_insights(kpis: KPIMetrics, segments: List[CustomerSegment]
             text=f"Analyze this marketing data and provide 2-3 specific, actionable insights:\n\n{data_summary}"
         )
         
-        response = await chat.send_message(user_message)
+        # Add timeout for AI generation to prevent hanging
+        response = await asyncio.wait_for(
+            chat.send_message(user_message),
+            timeout=15.0  # 15 second timeout for AI generation
+        )
         
         # Parse response into insights
         insights_text = response.strip()
