@@ -158,7 +158,7 @@ function App() {
       >
         <Card className="bg-white/95 backdrop-blur-sm border-0 shadow-xl relative overflow-hidden group kpi-card">
           <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <CardContent className="p-5 relative z-10 h-full flex flex-col justify-between">
+          <CardContent className="p-5 relative z-10 kpi-card-content">
             <div className="flex items-start justify-between mb-3">
               <div className="flex-1 min-w-0 pr-3">
                 <motion.p 
