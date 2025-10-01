@@ -296,6 +296,12 @@ body {
 }
 
 /* Responsive enhancements */
+@media (max-width: 1024px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   body {
     font-size: 14px;
@@ -304,11 +310,43 @@ body {
   .card-hover:hover {
     transform: translateY(-4px) scale(1.01);
   }
+  
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
 }
 
 @media (max-width: 640px) {
   body {
     font-size: 13px;
+  }
+  
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+/* KPI Cards specific responsive styles */
+@media (min-width: 1280px) {
+  .kpi-card-container {
+    min-width: 200px;
+    max-width: 220px;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .kpi-card-container {
+    min-width: 180px;
+    max-width: 200px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .kpi-card-container {
+    min-width: 160px;
+    max-width: none;
   }
 }
 
