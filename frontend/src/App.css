@@ -412,6 +412,55 @@ body {
   gap: 1.5rem;
 }
 
+/* KPI Cards Grid Layout */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.kpi-card {
+  height: 140px;
+  min-height: 140px;
+  display: flex;
+  flex-direction: column;
+}
+
+.kpi-card-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Ensure equal card heights and proper alignment */
+.kpi-cards-container {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+@media (max-width: 1280px) {
+  .kpi-cards-container {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .kpi-cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .kpi-cards-container {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
+
 /* Custom properties for dynamic theming */
 :root {
   --primary-color: #3b82f6;
