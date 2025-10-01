@@ -154,61 +154,57 @@ function App() {
         whileHover="hover"
         variants={cardHoverVariants}
         transition={{ delay }}
-        className="relative overflow-hidden"
+        className="relative overflow-hidden w-full"
       >
-        <Card className="bg-white/90 backdrop-blur-sm border-0 shadow-xl relative overflow-hidden group">
+        <Card className="bg-white/95 backdrop-blur-sm border-0 shadow-xl relative overflow-hidden group h-full">
           <div className="absolute inset-0 bg-gradient-to-br from-white/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-          <CardContent className="p-6 relative z-10">
-            <motion.div 
-              className="flex items-center justify-between"
-              whileHover={{ scale: 1.02 }}
-              transition={{ type: "spring", stiffness: 300 }}
-            >
-              <div>
+          <CardContent className="p-5 relative z-10 h-full flex flex-col justify-between">
+            <div className="flex items-start justify-between mb-3">
+              <div className="flex-1 min-w-0 pr-3">
                 <motion.p 
-                  className="text-sm font-medium text-slate-600"
+                  className="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-1 truncate"
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: delay + 0.2 }}
                 >
                   {title}
                 </motion.p>
-                <motion.p 
-                  className="text-3xl font-bold text-slate-900 mt-1"
+                <motion.div 
+                  className="text-2xl md:text-3xl font-bold text-slate-900 leading-none"
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: delay + 0.3, type: "spring", stiffness: 150 }}
                 >
                   {value}
-                </motion.p>
+                </motion.div>
               </div>
               <motion.div 
-                className="p-4 rounded-2xl relative overflow-hidden"
+                className="p-3 rounded-xl relative overflow-hidden flex-shrink-0"
                 style={{ background: gradient }}
                 whileHover={{ rotate: [0, -10, 10, 0] }}
                 transition={{ duration: 0.6 }}
               >
                 <div className="absolute inset-0 bg-white/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <Icon className="w-6 h-6 text-white relative z-10" />
+                <Icon className="w-5 h-5 text-white relative z-10" />
               </motion.div>
-            </motion.div>
+            </div>
             {trend && (
               <motion.div 
-                className="mt-3 flex items-center gap-1"
+                className="flex items-center gap-1 mt-auto"
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: delay + 0.4 }}
               >
                 <motion.div
-                  animate={{ y: [-2, 2, -2] }}
+                  animate={{ y: [-1, 1, -1] }}
                   transition={{ duration: 2, repeat: Infinity }}
                 >
                   {trend.direction === 'up' ? 
-                    <TrendingUp className="w-4 h-4 text-green-500" /> : 
-                    <TrendingDown className="w-4 h-4 text-red-500" />
+                    <TrendingUp className="w-3 h-3 text-green-500" /> : 
+                    <TrendingDown className="w-3 h-3 text-red-500" />
                   }
                 </motion.div>
-                <span className={`text-xs font-medium ${
+                <span className={`text-xs font-semibold ${
                   trend.direction === 'up' ? 'text-green-600' : 'text-red-600'
                 }`}>
                   {trend.value}
